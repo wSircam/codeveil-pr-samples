@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shelf_graph"
+    app:startDestination="@id/shelfFragment">
+
+    <fragment
+        android:id="@+id/shelfFragment"
+        android:name="com.example.bookshelf.ui.ShelfFragment"
+        android:label="@string/shelf_title">
+        <action
+            android:id="@+id/toBookDetail"
+            app:destination="@id/bookDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bookDetailFragment"
+        android:name="com.example.bookshelf.ui.BookDetailFragment">
+        <argument
+            android:name="bookId"
+            app:argType="long" />
+    </fragment>
+
+</navigation>
