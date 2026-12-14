@@ -1,0 +1,4 @@
+[
+  {"book_id": 1, "title": "Sample One", "author": "A. Writer", "page_count": 210},
+  {"book_id": 2, "title": "Sample Two", "author": "B. Writer", "page_count": 340}
+]

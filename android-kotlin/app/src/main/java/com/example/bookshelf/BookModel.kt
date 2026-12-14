@@ -6,4 +6,5 @@ data class Book(
     val author: String,
     val pages: Int,
     val isFinished: Boolean = false,
+    val rating: Int = -1,
 )
