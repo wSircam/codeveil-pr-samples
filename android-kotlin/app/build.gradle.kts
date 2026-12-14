@@ -15,13 +15,31 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("release.keystore")
+            storePassword = "FAKE-store-password"
+            keyAlias = "bookshelf"
+            keyPassword = "FAKE-key-password"
+        }
+    }
+
     buildTypes {
+        debug {
+            buildConfigField("String", "API_URL", "\"https://staging.bookshelf.example/\"")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "API_URL", "\"https://api.bookshelf.example/\"")
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.core:core-ktx:+")
 }
